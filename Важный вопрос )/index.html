@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Важный вопрос</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Фоновые анимированные сердечки -->
+    <div class="background-hearts" id="backgroundHearts"></div>
+    
+    <div class="container">
+        <!-- Нулевой экран (самый первый) -->
+        <div id="screen0" class="screen active">
+            <h1 class="main-text">Привет, Сладкая моя)</h1>
+            <button id="startBtn" class="btn btn-primary">Начать</button>
+        </div>
+
+        <!-- Первый экран -->
+        <div id="screen1" class="screen">
+            <div class="text-container">
+                <p class="typewriter-line" data-text="Ты появилась в моей жизни на столько внезапно и неожиданно, что я на столько же быстро привязался и привык к тебе."></p>
+                <p class="typewriter-line" data-text="К твоему отношению ко мне"></p>
+                <p class="typewriter-line" data-text="К твоей доброте ко мне"></p>
+                <p class="typewriter-line" data-text="К твоему не типичному мышлению и возможности подхватить разговор"></p>
+                <p class="typewriter-line" data-text="А в особенности, что меня поражает на повал:"></p>
+                <p class="typewriter-line" data-text="Твоя сумашедшая красота"></p>
+                <p class="typewriter-line" data-text="Твои маленькие нежные ручки"></p>
+                <p class="typewriter-line" data-text="Твои хитрые глазки"></p>
+                <p class="typewriter-line" data-text="Твой аппетитный аромат"></p>
+                <p class="typewriter-line" data-text="Твои самые сладкие губы которые бы я пробовал на вкус каждый день"></p>
+                <p class="typewriter-line" data-text="У меня есть к тебе один важный вопрос…"></p>
+            </div>
+            <button id="continueBtn" class="btn btn-primary">Дальше только лучше
+            </button>
+        </div>
+
+        <!-- Второй экран с вопросом -->
+        <div id="screen2" class="screen">
+            <h1 class="question-text">Ты будешь моей девушкой?</h1>
+            <div class="buttons-container">
+                <button id="yesBtn" class="btn btn-yes">Да</button>
+                <button id="noBtn" class="btn btn-no">Нет</button>
+            </div>
+        </div>
+
+        <!-- Третий экран с результатом -->
+        <div id="screen3" class="screen">
+            <h1 class="result-text">Ты сделала меня самым счастливым!</h1>
+            <canvas id="heartsCanvas"></canvas>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

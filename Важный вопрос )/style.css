@@ -1,0 +1,452 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffeef8 0%, #fff0f5 50%, #ffeef8 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 15s ease infinite;
+    overflow: hidden;
+    position: relative;
+}
+
+@keyframes gradientShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.background-hearts {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+#backgroundHeartsCanvas {
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+}
+
+.container {
+    width: 100%;
+    max-width: 600px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+}
+
+.screen {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.screen.active {
+    display: block;
+    opacity: 1;
+}
+
+.main-text,
+.question-text,
+.result-text {
+    font-weight: 300;
+    font-size: clamp(24px, 5vw, 36px);
+    color: #4a4a4a;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+    animation: fadeInUp 1s ease-out;
+}
+
+.text-container {
+    margin-bottom: 40px;
+    text-align: left;
+    max-width: 100%;
+}
+
+.typewriter-line {
+    font-weight: 300;
+    font-size: clamp(18px, 4vw, 24px);
+    color: #4a4a4a;
+    margin-bottom: 15px;
+    line-height: 1.8;
+    letter-spacing: 0.5px;
+    min-height: 1.8em;
+    opacity: 0;
+}
+
+.typewriter-line.typing {
+    opacity: 1;
+}
+
+.typewriter-line.typing::after {
+    content: '|';
+    animation: blink 1s infinite;
+    margin-left: 2px;
+    color: #ff9ec8;
+}
+
+.typewriter-line.completed::after {
+    display: none;
+}
+
+@keyframes blink {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0;
+    }
+}
+
+.question-text {
+    font-size: clamp(28px, 6vw, 42px);
+    color: #5a5a5a;
+    margin-bottom: 50px;
+    text-shadow: 0 0 8px rgba(255, 158, 200, 0.25), 0 0 15px rgba(255, 158, 200, 0.2);
+    animation: softGlow 3s ease-in-out infinite;
+}
+
+@keyframes softGlow {
+    0%, 100% {
+        text-shadow: 0 0 8px rgba(255, 158, 200, 0.25), 0 0 15px rgba(255, 158, 200, 0.2);
+    }
+    50% {
+        text-shadow: 0 0 12px rgba(255, 158, 200, 0.35), 0 0 20px rgba(255, 158, 200, 0.25);
+    }
+}
+
+.result-text {
+    font-size: clamp(26px, 5.5vw, 38px);
+    color: #6a6a6a;
+    margin-bottom: 30px;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.btn {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    font-size: clamp(16px, 3vw, 18px);
+    font-weight: 400;
+    padding: 14px 40px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ff9ec8 0%, #ffb3d9 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 158, 200, 0.4);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-yes {
+    background: linear-gradient(135deg, #ff9ec8 0%, #ffb3d9 100%);
+    color: white;
+    margin: 10px;
+    min-width: 140px;
+    position: relative;
+    animation: pulseGlow 2s ease-in-out infinite;
+    transform-style: preserve-3d;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 0 8px rgba(255, 158, 200, 0.2);
+    }
+    50% {
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1), 0 0 15px rgba(255, 158, 200, 0.35);
+    }
+}
+
+.btn-yes:hover {
+    transform: translateY(-2px) scale(1.08);
+    box-shadow: 0 6px 30px rgba(255, 158, 200, 0.45), 0 0 20px rgba(255, 158, 200, 0.5) !important;
+    animation: pulseGlowHover 1s ease-in-out infinite;
+}
+
+@keyframes pulseGlowHover {
+    0%, 100% {
+        box-shadow: 0 6px 30px rgba(255, 158, 200, 0.45), 0 0 20px rgba(255, 158, 200, 0.5);
+    }
+    50% {
+        box-shadow: 0 6px 35px rgba(255, 158, 200, 0.55), 0 0 25px rgba(255, 158, 200, 0.6);
+    }
+}
+
+.btn-yes:active {
+    transform: translateY(0) scale(1);
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    animation: fadeInUp 1s ease-out 0.5s both;
+    position: relative;
+}
+
+.btn-no {
+    background: linear-gradient(135deg, #d3d3d3 0%, #e0e0e0 100%);
+    color: #666;
+    margin: 10px;
+    min-width: 140px;
+    position: relative;
+    will-change: transform;
+    transition: transform 0.1s ease-out !important;
+}
+
+/* Hover эффект убран для кнопки "Нет", чтобы не мешал убеганию */
+
+#heartsCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 480px) {
+    .container {
+        padding: 15px;
+    }
+
+    .main-text,
+    .question-text,
+    .result-text {
+        margin-bottom: 30px;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        font-size: 16px;
+    }
+
+    .btn-yes,
+    .btn-no {
+        min-width: 120px;
+        margin: 8px;
+    }
+
+    .buttons-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+
+/* Плавное появление элементов */
+.fade-out {
+    animation: fadeOut 0.8s ease-in-out forwards;
+}
+
+.fade-in {
+    animation: fadeIn 0.8s ease-in-out forwards;
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Плавающие мягкие частицы */
+.floating-particle {
+    position: fixed;
+    width: 3px;
+    height: 3px;
+    background: rgba(255, 200, 220, 0.35);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatParticle 20s linear infinite;
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.35;
+    }
+    90% {
+        opacity: 0.35;
+    }
+    100% {
+        transform: translateY(-100px) translateX(100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Гигантское сердце */
+.giant-heart {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    font-size: 200px;
+    color: #ff9ec8;
+    z-index: 1000;
+    pointer-events: none;
+    animation: giantHeartGrow 2s ease-out forwards;
+    text-shadow: 0 0 30px rgba(255, 158, 200, 0.8);
+}
+
+@keyframes giantHeartGrow {
+    0% {
+        transform: translate(-50%, -50%) scale(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -50%) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* Милые фразы */
+.floating-phrase {
+    position: fixed;
+    font-size: 18px;
+    color: rgba(255, 158, 200, 0.5);
+    pointer-events: none;
+    z-index: 2;
+    font-style: italic;
+    animation: floatPhrase 4s ease-in-out forwards;
+    text-shadow: 0 0 8px rgba(255, 158, 200, 0.2);
+}
+
+@keyframes floatPhrase {
+    0% {
+        opacity: 0;
+        transform: translateY(0) scale(0.8);
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translateY(-50px) scale(1);
+    }
+}
+
+/* Мини-сердечки из курсора */
+.cursor-heart {
+    position: fixed;
+    font-size: 18px;
+    color: rgba(255, 158, 200, 0.6);
+    pointer-events: none;
+    z-index: 999;
+    animation: cursorHeartFloat 1s ease-out forwards;
+}
+
+@keyframes cursorHeartFloat {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -100px) scale(0.5) rotate(180deg);
+    }
+}
+
+
+/* Размытие при переходах */
+.screen.blur-out {
+    animation: blurFadeOut 0.6s ease-in-out forwards;
+}
+
+.screen.blur-in {
+    animation: blurFadeIn 0.6s ease-in-out forwards;
+}
+
+@keyframes blurFadeOut {
+    0% {
+        opacity: 1;
+        filter: blur(0px);
+    }
+    100% {
+        opacity: 0;
+        filter: blur(10px);
+    }
+}
+
+@keyframes blurFadeIn {
+    0% {
+        opacity: 0;
+        filter: blur(10px);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0px);
+    }
+}
+
